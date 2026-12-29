@@ -24,8 +24,8 @@ sources:
     type: original-proof
     relationship: other
     note: >-
-      The result has not been presented elsewhere. An unpublished, unrefereed manuscript of the maintainer, written with
-      AI systems, treats all orders j. An informal proof for j = 1 by Claude Opus 5.6 suggested the reduction to one
+      The result has not been presented elsewhere. An unpublished, unrefereed manuscript of the maintainer, based on
+      notes by the AI system GPT-6.3 Astra, treats all orders j. An informal proof for j = 1 by Claude Opus 5.6 suggested the reduction to one
       variable and the search for a critical parameter; the formal proof starts from the other endpoint and proves the
       regularity at the remaining endpoint with a Wronskian.
   - title: "A note on the L_p-Brunn-Minkowski inequality for intrinsic volumes and the L_p-Christoffel-Minkowski problem"
@@ -60,6 +60,9 @@ status:
 
 automation:
   methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      tool_setup: "Informal argument for all orders j, which preceded the proof for j = 1 formalized here"
     - method: agent
       models: ["Claude Opus 5.6"]
       framework: "Claude Code"

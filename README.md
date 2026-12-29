@@ -79,7 +79,7 @@ The proofs use only the axioms `propext`, `Quot.sound`, and `Classical.choice`; 
 
 Author and maintainer: Yoshitsugu Kojima ([ORCID 0009-0001-7629-4055](https://orcid.org/0009-0001-7629-4055)).
 
-The question and an informal argument for all orders `j` were worked out with AI systems at the request of the author. Claude
+An informal argument for all orders `j` was generated with the AI system GPT-6.3 Astra at the request of the author. Claude
 Opus 5.6 (Anthropic) found the proof for `j = 1` that is formalized here, wrote the Lean statement and proofs, and prepared
 this repository. No human expert has reviewed the work,
 and it has not been peer reviewed.
