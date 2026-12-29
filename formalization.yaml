@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Nonuniqueness for the even L_p Christoffel problem"
+  description: >-
+    For every n >= 3 and 0 <= p < 1 there are two origin-symmetric smooth convex bodies in R^n with positive curvature,
+    not dilates of each other, whose support functions H satisfy the same L_p Christoffel equation: H^(1-p) times the
+    Laplacian of H agrees on the unit sphere.
+  authors:
+    - name: "Yoshitsugu Kojima"
+      github: "YK-math"
+      orcid: "0009-0001-7629-4055"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yoshitsugu Kojima"
+
+classification:
+  arxiv: [math.MG, math.AP]
+  msc2020: [52A20, 35J60, 53C45]
+
+sources:
+  - title: "Nonuniqueness for the even L_p Christoffel problem, n >= 3 and 0 <= p < 1 (this formalization)"
+    type: original-proof
+    relationship: other
+    note: >-
+      The result has not been presented elsewhere. An unpublished, unrefereed manuscript of the maintainer, written with
+      AI systems, treats all orders j. An informal proof for j = 1 by Claude Opus 5.6 suggested the reduction to one
+      variable and the search for a critical parameter; the formal proof starts from the other endpoint and proves the
+      regularity at the remaining endpoint with a Wronskian.
+  - title: "A note on the L_p-Brunn-Minkowski inequality for intrinsic volumes and the L_p-Christoffel-Minkowski problem"
+    type: paper
+    relationship: background
+    url: "https://doi.org/10.1090/tran/9713"
+    note: >-
+      K. Patsalos and C. Saroglou, arXiv:2411.17896v4. Theorem 1.4 is uniqueness for even data close to a constant; the
+      remark after it asks what happens without the closeness assumption. The formal theorem concerns order j = 1.
+  - title: "A local construction of nonuniqueness for the Hessian quotient on S^3"
+    type: paper
+    relationship: background
+    url: "https://arxiv.org/abs/2612.24574"
+    note: "F. Hong, Z. Wang and S. Yin. A symmetric perturbation and a shooting argument for a different equation."
+
+related_formalizations:
+  - id: "https://github.com/mohammadivaki/capillary-lp-christoffel-minkowski"
+    relationship: independent
+    note: >-
+      M. N. Ivaki, a formalization of Hu and Ivaki, "Capillary L_p-Christoffel-Minkowski problem" (arXiv:2512.15464v3):
+      existence and uniqueness for a capillary version of the problem. The statement here is different and no code from
+      that repository was used. Only its README was consulted.
+
+status:
+  scope: >-
+    Existence of two support functions with the same data that are not multiples of each other, for all n >= 3 and
+    0 <= p < 1. This is the problem of order j = 1. Orders j >= 2 and all uniqueness statements are not formalized. The
+    convex bodies themselves are not constructed in Lean; the statement is about support functions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Lean definitions, statement, and proofs; informal proof for j = 1; preparation of the Challenge,
+        Solution, and metadata files
+  notes: >-
+    The theorem, the proof, the Lean code, and this documentation were produced primarily by AI systems
+    at the request of the maintainer. No human expert has checked them.
+
+fidelity:
+  divergences: >-
+    Convex bodies are represented by their support functions, extended to R^n as even, positively homogeneous functions
+    of degree one. Smoothness is C^infinity away from the origin. Positive curvature is positivity of the second
+    derivative at unit vectors on the orthogonal hyperplane.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Claude (AI system)"
+  notes: >-
+    An AI system compared the formal statement with the informal theorem. No human expert has reviewed the
+    work, and it has not been peer reviewed.
+
+alignment:
+  namespace: LpChristoffel
+  statements:
+    - source: "Nonuniqueness for the even L_p Christoffel problem (order j = 1), n >= 3 and 0 <= p < 1"
+      lean: "LpChristoffel.exists_not_dilates"
+      module: Solution
+      status: proved
+
+acknowledgements: "Lean, Mathlib, and the Palomar submission template."
